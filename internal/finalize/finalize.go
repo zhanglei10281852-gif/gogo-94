@@ -105,8 +105,8 @@ type Discovery struct {
 func (q *Queue) Discover(h *heap.Heap) Discovery {
 	discovery := Discovery{Queued: []int{}, Collectable: []int{}}
 	for _, id := range h.Unreachable() {
-		registration := q.registrations[id]
-		if registration.State == StateFinalized {
+		registration, ok := q.registrations[id]
+		if !ok || registration.State == StateFinalized {
 			discovery.Collectable = append(discovery.Collectable, id)
 			continue
 		}
