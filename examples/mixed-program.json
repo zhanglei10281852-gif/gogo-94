@@ -1,0 +1,108 @@
+{
+  "schema_version": "reclaimer/v1",
+  "label": "allocation, promotion, a cycle and a full collection",
+  "capacity": 32,
+  "promotion_age": 2,
+  "objects": [
+    {
+      "name": "globals",
+      "kind": "node",
+      "bytes": 48,
+      "fields": [
+        "nil",
+        "nil",
+        "nil"
+      ]
+    }
+  ],
+  "roots": {
+    "globals": "globals"
+  },
+  "program": [
+    {
+      "op": "allocate",
+      "name": "first",
+      "kind": "buffer",
+      "bytes": 64,
+      "fields": [
+        "nil"
+      ]
+    },
+    {
+      "op": "allocate",
+      "name": "second",
+      "kind": "buffer",
+      "bytes": 64,
+      "fields": []
+    },
+    {
+      "op": "store",
+      "object": "globals",
+      "field": 0,
+      "target": "first"
+    },
+    {
+      "op": "minor"
+    },
+    {
+      "op": "minor",
+      "note": "first survives twice and is promoted"
+    },
+    {
+      "op": "allocate",
+      "name": "ring-a",
+      "kind": "node",
+      "bytes": 32,
+      "fields": [
+        "nil"
+      ]
+    },
+    {
+      "op": "allocate",
+      "name": "ring-b",
+      "kind": "node",
+      "bytes": 32,
+      "fields": [
+        "ring-a"
+      ]
+    },
+    {
+      "op": "store",
+      "object": "ring-a",
+      "field": 0,
+      "target": "ring-b",
+      "note": "a cycle with no root"
+    },
+    {
+      "op": "minor",
+      "note": "the ring is young and unreachable, so a minor pass takes it"
+    },
+    {
+      "op": "allocate",
+      "name": "third",
+      "kind": "buffer",
+      "bytes": 96,
+      "fields": []
+    },
+    {
+      "op": "store",
+      "object": "first",
+      "field": 0,
+      "target": "third",
+      "note": "old to young, barrier records it"
+    },
+    {
+      "op": "minor"
+    },
+    {
+      "op": "clear",
+      "object": "globals",
+      "field": 0,
+      "note": "globals releases first"
+    },
+    {
+      "op": "major",
+      "note": "first and third are now unreachable"
+    }
+  ]
+}

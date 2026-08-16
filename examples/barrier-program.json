@@ -1,0 +1,75 @@
+{
+  "schema_version": "reclaimer/v1",
+  "label": "promote, store, drop the root and collect",
+  "capacity": 24,
+  "promotion_age": 1,
+  "objects": [
+    {
+      "name": "registry",
+      "kind": "node",
+      "bytes": 64,
+      "fields": [
+        "nil",
+        "nil"
+      ]
+    },
+    {
+      "name": "payload",
+      "kind": "buffer",
+      "bytes": 512,
+      "fields": []
+    }
+  ],
+  "roots": {
+    "globals": "registry",
+    "local": "payload"
+  },
+  "program": [
+    {
+      "op": "promote",
+      "object": "registry",
+      "note": "the registry survives long enough to be tenured"
+    },
+    {
+      "op": "store",
+      "object": "registry",
+      "field": 0,
+      "target": "payload",
+      "note": "an old object now points at a young one"
+    },
+    {
+      "op": "unroot",
+      "root": "local",
+      "note": "the only direct root on the payload is gone"
+    },
+    {
+      "op": "minor",
+      "note": "the payload is still reachable through the registry"
+    },
+    {
+      "op": "allocate",
+      "name": "scratch",
+      "kind": "buffer",
+      "bytes": 128,
+      "fields": []
+    },
+    {
+      "op": "minor",
+      "note": "the scratch buffer was never rooted and dies here"
+    },
+    {
+      "op": "clear",
+      "object": "registry",
+      "field": 0,
+      "note": "the registry lets the payload go"
+    },
+    {
+      "op": "minor",
+      "note": "now the payload really is garbage"
+    },
+    {
+      "op": "major",
+      "note": "a full collection rebuilds the remembered set"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "schema_version": "reclaimer/v1",
+  "label": "a file handle whose finalizer resurrects it",
+  "capacity": 12,
+  "objects": [
+    {
+      "name": "session",
+      "kind": "node",
+      "bytes": 32,
+      "fields": [
+        "nil"
+      ]
+    },
+    {
+      "name": "handle",
+      "kind": "file",
+      "bytes": 48,
+      "fields": []
+    },
+    {
+      "name": "temp",
+      "kind": "buffer",
+      "bytes": 64,
+      "fields": []
+    }
+  ],
+  "roots": {
+    "stack": "session"
+  },
+  "program": [
+    {
+      "op": "finalizer",
+      "object": "handle",
+      "name": "close-handle",
+      "resurrect_as": "zombie"
+    },
+    {
+      "op": "finalizer",
+      "object": "temp",
+      "name": "drop-temp"
+    }
+  ]
+}

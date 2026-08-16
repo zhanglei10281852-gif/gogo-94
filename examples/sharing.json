@@ -1,0 +1,52 @@
+{
+  "schema_version": "reclaimer/v1",
+  "label": "one object reached by four different paths",
+  "capacity": 16,
+  "objects": [
+    {
+      "name": "a",
+      "kind": "node",
+      "bytes": 16,
+      "fields": [
+        "shared",
+        "b"
+      ]
+    },
+    {
+      "name": "b",
+      "kind": "node",
+      "bytes": 16,
+      "fields": [
+        "shared",
+        "c"
+      ]
+    },
+    {
+      "name": "c",
+      "kind": "node",
+      "bytes": 16,
+      "fields": [
+        "shared",
+        "nil"
+      ]
+    },
+    {
+      "name": "shared",
+      "kind": "buffer",
+      "bytes": 512,
+      "fields": []
+    },
+    {
+      "name": "garbage",
+      "kind": "node",
+      "bytes": 8,
+      "fields": [
+        "shared"
+      ]
+    }
+  ],
+  "roots": {
+    "stack": "a",
+    "registers": "shared"
+  }
+}

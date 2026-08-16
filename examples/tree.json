@@ -1,0 +1,57 @@
+{
+  "schema_version": "reclaimer/v1",
+  "label": "a shared leaf and a detached branch",
+  "capacity": 16,
+  "objects": [
+    {
+      "name": "root",
+      "kind": "node",
+      "bytes": 32,
+      "fields": [
+        "left",
+        "right"
+      ]
+    },
+    {
+      "name": "left",
+      "kind": "node",
+      "bytes": 24,
+      "fields": [
+        "leaf",
+        "nil"
+      ]
+    },
+    {
+      "name": "right",
+      "kind": "node",
+      "bytes": 24,
+      "fields": [
+        "leaf",
+        "nil"
+      ]
+    },
+    {
+      "name": "leaf",
+      "kind": "buffer",
+      "bytes": 128,
+      "fields": []
+    },
+    {
+      "name": "orphan",
+      "kind": "node",
+      "bytes": 40,
+      "fields": [
+        "dropped"
+      ]
+    },
+    {
+      "name": "dropped",
+      "kind": "buffer",
+      "bytes": 64,
+      "fields": []
+    }
+  ],
+  "roots": {
+    "stack": "root"
+  }
+}

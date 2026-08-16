@@ -1,0 +1,35 @@
+{
+  "schema_version": "reclaimer/v1",
+  "label": "an old object holding the only reference to a young one",
+  "capacity": 16,
+  "promotion_age": 2,
+  "objects": [
+    {
+      "name": "cache",
+      "kind": "node",
+      "bytes": 64,
+      "fields": [
+        "entry"
+      ],
+      "generation": "old",
+      "age": 5
+    },
+    {
+      "name": "entry",
+      "kind": "buffer",
+      "bytes": 256,
+      "fields": [],
+      "generation": "young"
+    },
+    {
+      "name": "scratch",
+      "kind": "buffer",
+      "bytes": 128,
+      "fields": [],
+      "generation": "young"
+    }
+  ],
+  "roots": {
+    "globals": "cache"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "schema_version": "reclaimer/v1",
+  "label": "a two object cycle nothing refers to",
+  "capacity": 12,
+  "objects": [
+    {
+      "name": "held",
+      "kind": "node",
+      "bytes": 16,
+      "fields": [
+        "nil"
+      ]
+    },
+    {
+      "name": "a",
+      "kind": "node",
+      "bytes": 48,
+      "fields": [
+        "b"
+      ]
+    },
+    {
+      "name": "b",
+      "kind": "node",
+      "bytes": 48,
+      "fields": [
+        "a"
+      ]
+    },
+    {
+      "name": "loner",
+      "kind": "buffer",
+      "bytes": 96,
+      "fields": []
+    }
+  ],
+  "roots": {
+    "stack": "held"
+  }
+}
